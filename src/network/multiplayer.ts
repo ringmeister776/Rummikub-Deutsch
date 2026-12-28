@@ -34,7 +34,7 @@ export class MultiplayerManager {
   isHost: boolean = false;
   roomCode: string = '';
   myPeerId: string = '';
-  myName: string = '플레이어';
+  myName: string = 'Spieler';
 
   participants: RoomParticipant[] = [];
   onMessageReceived: MessageHandler | null = null;
@@ -43,11 +43,11 @@ export class MultiplayerManager {
   onConnected: (() => void) | null = null;
 
   constructor() {
-    this.myName = localStorage.getItem('rummikub_player_name') || `플레이어_${Math.floor(Math.random() * 900 + 100)}`;
+    this.myName = localStorage.getItem('rummikub_player_name') || `Spieler_${Math.floor(Math.random() * 900 + 100)}`;
   }
 
   setPlayerName(name: string): void {
-    this.myName = name.trim() || '플레이어';
+    this.myName = name.trim() || 'Spieler';
     localStorage.setItem('rummikub_player_name', this.myName);
     if (this.isHost) {
       this.updateHostParticipant();
