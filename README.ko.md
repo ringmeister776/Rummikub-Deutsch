@@ -7,7 +7,6 @@
 **루미큐브(Rummikub)** 보드게임을 브라우저에서 즐길 수 있는 HTML5 & TypeScript 기반의 반응형 웹 애플리케이션입니다.  
 지능형 4단계 AI 봇과의 싱글 플레이 및 WebRTC 기반의 실시간 서버리스 P2P 온라인 멀티플레이를 지원합니다.
 
-[![Deploy to GitHub Pages](https://github.com/MaroShim/Rummikub/actions/workflows/deploy.yml/badge.svg)](https://github.com/MaroShim/Rummikub/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 </div>
