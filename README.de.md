@@ -46,10 +46,10 @@ Das Spiel verwendet ein Standard-Set mit 106 Spielsteinen:
 
 ### 1. Gültige Sets (Kombinationen)
 Jedes Set auf dem Spielbrett muss aus mindestens **3 Spielsteinen** bestehen:
-- **Gruppe (같은 숫자 세트)**: 3 oder 4 Spielsteine mit **derselben Zahl** in **unterschiedlichen Farben** (z. B. `Rot 7`, `Blau 7`, `Gelb 7`).
-- **Reihe (연속 숫자 세트)**: 3 oder mehr **aufeinanderfolgende Zahlen** in **derselben Farbe** (z. B. `Schwarz 4`, `Schwarz 5`, `Schwarz 6`, `Schwarz 7`).
+- **Gruppe**: 3 oder 4 Spielsteine mit **derselben Zahl** in **unterschiedlichen Farben** (z. B. `Rot 7`, `Blau 7`, `Gelb 7`).
+- **Reihe**: 3 oder mehr **aufeinanderfolgende Zahlen** in **derselben Farbe** (z. B. `Schwarz 4`, `Schwarz 5`, `Schwarz 6`, `Schwarz 7`).
 
-### 2. Erstauslage (최초 등록)
+### 2. Erstauslage
 - Bevor du bestehende Sets auf dem Tisch verändern darfst, muss dein erster Zug **ausschließlich aus deinen eigenen Spielsteinen** gebildet werden und einen Gesamtwert von **mindestens 30 Punkten** erreichen.
 - Nach der Erstauslage kannst du in den folgenden Zügen Sets auf dem gemeinsamen Tisch frei teilen, erweitern und neu anordnen.
 
@@ -97,7 +97,7 @@ Jedes Set auf dem Spielbrett muss aus mindestens **3 Spielsteinen** bestehen:
 
 1. Repository klonen:
    ```bash
-   git clone https://github.com/MaroShim/Rummikub.git
+   git clone https://github.com/ringmeister776/Rummikub-Deutsch.git
    cd Rummikub
    ```
 
@@ -130,7 +130,7 @@ npm run preview
 ## 📁 Projektstruktur
 
 ```text
-Rummikub/
+Rummikub-Deutsch/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml        # GitHub Actions CI/CD für GitHub Pages
