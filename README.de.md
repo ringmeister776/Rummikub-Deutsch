@@ -18,7 +18,7 @@ Eine interaktive, responsive HTML5- und TypeScript-Webanwendung für das klassis
   - **Einzelspielermodus**: Spiele gegen 1 bis 3 KI-Bots mit anpassbarer Spielstärke.
   - **Online-Mehrspieler**: Serverloser Echtzeit-P2P-Mehrspielermodus auf Basis von PeerJS (WebRTC) für 2–4 Spieler. Erstelle einen Raum, teile einen Einladungscode und spiele ganz ohne zentralen Server oder Anmeldung!
 - **🤖 Abgestufte KI-Bots mit Klick-Upgrade**:
-  - 4 aufeinander aufbauende Schwierigkeitsgrade: **Anfänger (초급)**, **Fortgeschritten (중급)**, **Experte (고급)** und **Meister (최고급)**.
+  - 4 aufeinander aufbauende Schwierigkeitsgrade: **Anfänger **, **Fortgeschritten **, **Experte ** und **Meister **.
   - Klicke einfach auf die Spielerkarte eines Bots, um dessen Schwierigkeitsgrad sofort durchzuschalten.
   - **30-Sekunden-Denkzeit-Schutz**: Nicht-blockierende, asynchrone Denkschritte (`requestAnimationFrame`/`setTimeout`) verhindern ein Einfrieren der Benutzeroberfläche und werden durch einen Echtzeit-Countdown unterstützt.
 - **🎨 Dynamisches Spielbrett & intuitive Spielstein-Anordnung**:
@@ -68,10 +68,10 @@ Jedes Set auf dem Spielbrett muss aus mindestens **3 Spielsteinen** bestehen:
 
 | Stufe | Name | Bedenkzeit | Strategie & Verhalten |
 |:---:|:---|:---:|:---|
-| 🟢 | **Anfänger (초급)** | 3 Sek. | Bildet einfache 3er-Reihen oder -Gruppen aus der Hand; nutzt keine Joker; zurückhaltende Erstauslagen. |
-| 🟡 | **Fortgeschritten (중급)** | 6 Sek. | Sucht aktiv nach Kombinationen auf der Hand und setzt Joker effektiv ein. |
-| 🟠 | **Experte (고급)** | 12 Sek. | Führt einfache Teilungen durch, erweitert bestehende Reihen auf dem Tisch und kombiniert Tisch- mit Handsteinen. |
-| 🔴 | **Meister (최고급)** | 20 Sek. | Führt mehrfache Set-Teilungen durch, holt Joker aus Tisch-Sets zurück und optimiert das Ablegen aller Handsteine. |
+| 🟢 | **Anfänger ** | 3 Sek. | Bildet einfache 3er-Reihen oder -Gruppen aus der Hand; nutzt keine Joker; zurückhaltende Erstauslagen. |
+| 🟡 | **Fortgeschritten ** | 6 Sek. | Sucht aktiv nach Kombinationen auf der Hand und setzt Joker effektiv ein. |
+| 🟠 | **Experte ** | 12 Sek. | Führt einfache Teilungen durch, erweitert bestehende Reihen auf dem Tisch und kombiniert Tisch- mit Handsteinen. |
+| 🔴 | **Meister ** | 20 Sek. | Führt mehrfache Set-Teilungen durch, holt Joker aus Tisch-Sets zurück und optimiert das Ablegen aller Handsteine. |
 
 > **Tipp**: Klicke während des Spiels auf das Abzeichen oder die Spielerkarte eines Bots, um ihn auf die nächste Stufe hochzustufen!
 
