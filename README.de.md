@@ -6,7 +6,7 @@ Deutsch | [English](README.md) | [한국어](README.ko.md)
 
 Eine interaktive, responsive HTML5- und TypeScript-Webanwendung für das klassische Brettspiel **Rummikub** mit Einzelspielermodus gegen abgestufte KI-Bots und serverlosem Echtzeit-P2P-Mehrspielermodus.
 
-[![Deploy to GitHub Pages](https://github.com/MaroShim/Rummikub/actions/workflows/deploy.yml/badge.svg)](https://github.com/MaroShim/Rummikub/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/ringmeister776/Rummikub-Deutsch/actions/workflows/deploy.yml/badge.svg)](https://github.com/ringmeister776/Rummikub-Deutsch/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 </div>
