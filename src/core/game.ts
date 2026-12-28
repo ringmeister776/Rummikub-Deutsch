@@ -39,7 +39,7 @@ export class RummikubGame {
     this.players = [
       {
         id: 'player-1',
-        name: '나 (Player)',
+        name: 'Ich (Spieler)',
         isAi: false,
         hand: [],
         hasInitialMeld: false,
@@ -47,10 +47,10 @@ export class RummikubGame {
     ];
 
     // 봇 생성: 난이도는 고급(expert)과 최고급(master) 중 하나를 무작위 할당
-    const botNames = ['알파봇', '베타봇', '감마봇'];
+    const botNames = ['Alpha-Bot', 'Beta-Bot', 'Gamma-Bot'];
 
     for (let i = 0; i < botCount; i++) {
-      const name = botNames[i] || `봇 ${i + 1}`;
+      const name = botNames[i] || `Bot ${i + 1}`;
       const difficulty: BotDifficulty = Math.random() < 0.5 ? 'expert' : 'master';
       this.players.push({
         id: `bot-${i + 1}`,
@@ -69,7 +69,7 @@ export class RummikubGame {
 
     this.currentPlayerIndex = 0;
     this.startTurn();
-    this.addLog(`게임이 시작되었습니다! (플레이어 1명 + 봇 ${botCount}명)`);
+    this.addLog(`Spiel gestartet! (1 Spieler + ${botCount} Bots)`);
   }
 
   getCurrentPlayer(): Player {
@@ -100,7 +100,7 @@ export class RummikubGame {
       current.hasInitialMeld = this.snapshot.hasInitialMeld;
     }
     this.cleanupEmptySets();
-    this.addLog(`${current.name}님이 패를 원상복구했습니다.`);
+    this.addLog(`${current.name} hat seine Steine zurückgesetzt.`);
   }
 
   /**
@@ -146,13 +146,13 @@ export class RummikubGame {
 
     if (this.deck.length === 0) {
       this.nextTurn();
-      return { success: false, error: '남은 타일이 없습니다. 턴을 넘깁니다.' };
+      return { success: false, error: 'Keine Steine mehr übrig. Der Zug wird weitergegeben.' };
     }
 
     const drawn = this.deck.shift()!;
     const player = this.getCurrentPlayer();
     player.hand.push(drawn);
-    this.addLog(`${player.name}님이 타일 1장을 뽑았습니다.`);
+    this.addLog(`${player.name} hat 1 Stein gezogen.`);
 
     this.nextTurn();
     return { success: true, tile: drawn };
@@ -168,7 +168,7 @@ export class RummikubGame {
     if (playedTiles.length === 0) {
       return {
         success: false,
-        error: '타일을 최소 1장 이상 내거나, 타일 뽑기(Pass)를 해야 합니다.',
+        error: 'Du musst mindestens 1 Stein ablegen oder einen Stein ziehen (Pass).',
       };
     }
 
@@ -179,7 +179,7 @@ export class RummikubGame {
     if (!boardValidation.valid) {
       return {
         success: false,
-        error: `보드에 유효하지 않은 세트(${boardValidation.invalidSetIndices.length}개)가 있습니다. 모든 세트는 3장 이상의 런 또는 그룹이어야 합니다.`,
+        error: `Auf dem Brett befinden sich ${boardValidation.invalidSetIndices.length} ungültige Sätze. Alle Sätze müssen Reihen oder Gruppen mit mindestens 3 Steinen sein.`,
       };
     }
 
@@ -189,11 +189,11 @@ export class RummikubGame {
       if (!meldResult.valid) {
         return {
           success: false,
-          error: meldResult.error || `첫 등록은 자신의 패로만 만든 세트의 합이 ${this.initialMeldThreshold}점 이상이어야 합니다.`,
+          error: meldResult.error || `Die erste Anmeldung muss nur mit eigenen Steinen einen Satz mit insgesamt mindestens ${this.initialMeldThreshold} Punkten bilden.`,
         };
       }
       player.hasInitialMeld = true;
-      this.addLog(`🎉 ${player.name}님이 첫 등록(${this.initialMeldThreshold}점 이상)에 성공했습니다!`);
+      this.addLog(`🎉 ${player.name} hat die erste Anmeldung (mind. ${this.initialMeldThreshold} Punkte) erfolgreich abgeschlossen!`);
     }
 
     // 세트들 깔끔하게 자동 정렬
@@ -203,11 +203,11 @@ export class RummikubGame {
     if (player.hand.length === 0) {
       this.isGameOver = true;
       this.winner = player;
-      this.addLog(`🏆 ${player.name}님이 모든 타일을 내려놓고 승리했습니다!`);
+      this.addLog(`🏆 ${player.name} hat alle Steine abgelegt und gewonnen!`);
       return { success: true };
     }
 
-    this.addLog(`${player.name}님이 턴을 마쳤습니다. (${playedTiles.length}장 냄)`);
+    this.addLog(`${player.name} hat den Zug beendet. (${playedTiles.length} Steine abgelegt)`);
     this.nextTurn();
     return { success: true };
   }
@@ -236,7 +236,7 @@ export class RummikubGame {
       if (hasPlayedTile && hasOldTile) {
         return {
           valid: false,
-          error: '첫 등록 전에는 기존 보드의 타일과 조합할 수 없습니다.',
+          error: 'Vor der ersten Anmeldung dürfen keine Steine mit dem bestehenden Brett kombiniert werden.',
         };
       }
 
@@ -244,7 +244,7 @@ export class RummikubGame {
         // 순수하게 이번 턴에 낸 타일로만 구성된 세트
         const validation = validateTileSet(set);
         if (!validation.valid || !validation.score) {
-          return { valid: false, error: '등록할 세트가 규칙에 맞지 않습니다.' };
+          return { valid: false, error: 'Der anzumeldende Satz entspricht nicht den Regeln.' };
         }
         totalScore += validation.score;
         newSets.push(set);
@@ -254,7 +254,7 @@ export class RummikubGame {
     if (totalScore < this.initialMeldThreshold) {
       return {
         valid: false,
-        error: `첫 등록 점수 합계가 ${this.initialMeldThreshold}점 이상이어야 합니다. (현재: ${totalScore}점)`,
+        error: `Die Gesamtpunktzahl der ersten Anmeldung muss mindestens ${this.initialMeldThreshold} Punkte betragen. (Aktuell: ${totalScore} Punkte)`,
       };
     }
 
