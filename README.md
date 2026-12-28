@@ -2,7 +2,7 @@
 
 <div align="center">
 
-English | [한국어](README.ko.md)
+English | [한국어](README.ko.md)  | [Deutsch](README.de.md)
 
 An interactive, responsive HTML5 & TypeScript web application for the classic board game **Rummikub**, featuring solo play with tiered AI bots and real-time serverless P2P multiplayer.
 
