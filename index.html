@@ -70,13 +70,13 @@
       <main class="board-wrapper">
         <div class="board-header">
           <h2>Spielfeld (Tisch)</h2>
-          <span class="board-hint">Ziehe Spielsteine hierher, um neue Reihen/Gruppen zu bilden oder bestehende zu erweitern</span>
+          <span class="board-hint">Ziehe Spielsteine hierher, um neue Sets zu bilden oder bestehende zu erweitern</span>
         </div>
 
         <div class="board-container" id="board-container">
           <!-- Sets werden dynamisch gerendert -->
           <div class="empty-board-msg" id="empty-board-msg">
-            Es liegen noch keine Steine auf dem Tisch.<br />Bilde dein Erstauslegen (mindestens 30 Punkte aus eigenen Steinen) und ziehe es auf den Tisch!
+            Es liegen noch keine Sets auf dem Tisch.<br />Bilde dein Erstauslegen (mindestens 30 Punkte aus eigenen Steinen) und lege es ab!
           </div>
         </div>
       </main>
@@ -161,7 +161,7 @@
                 </ul>
               </li>
               <li><strong>Erstauslegen (Initial Meld):</strong> Beim ersten Auslegen müssen die selbst gebildeten Sets zusammen einen Zahlenwert von <strong>mindestens 30 Punkten</strong> erreichen.</li>
-              <li><strong>Kombinieren & Umlegen:</strong> Nach dem Erstauslegen dürfen bereits auf dem Tisch liegende Sets beliebig geteilt, ergänzt und neu angeordnet werden. Am Ende des Zuges müssen alle Sets auf dem Tisch gültig sein.</li>
+              <li><strong>Kombinieren &amp; Umlegen:</strong> Nach dem Erstauslegen dürfen bereits auf dem Tisch liegende Sets beliebig geteilt, ergänzt und neu angeordnet werden. Am Ende des Zuges müssen alle Sets auf dem Tisch gültig sein.</li>
               <li><strong>Spielziel:</strong> Wer zuerst alle seine Spielsteine ablegt, gewinnt das Spiel!</li>
             </ul>
           </div>
@@ -187,7 +187,6 @@
           </div>
         </div>
       </div>
-
       <!-- Online-Raum erstellen (Einladen) Modal -->
       <div id="modal-create-room" class="modal-overlay hidden">
         <div class="modal-card">
@@ -197,3 +196,70 @@
           </div>
           <div class="modal-body">
             <div class="room-code-display">
+              <span class="code-label">Raumnummer (6-stelliger Code):</span>
+              <div class="code-box">
+                <span id="created-room-code" class="code-number">------</span>
+                <button id="btn-copy-code" class="btn btn-sub" title="Code kopieren">📋 Code kopieren</button>
+                <button id="btn-copy-link" class="btn btn-sub" title="Einladungslink kopieren">🔗 Link kopieren</button>
+              </div>
+            </div>
+
+            <div class="room-participants-wrap">
+              <h4>Teilnehmer in der Lobby (<span id="participant-count">1</span>/4 Spieler)</h4>
+              <ul id="participant-list" class="participant-list">
+                <!-- Dynamische Teilnehmerliste -->
+              </ul>
+            </div>
+
+            <div class="room-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="chk-fill-bots" checked />
+                <span>Freie Plätze mit KI-Bots auffüllen (2–4 Spieler)</span>
+              </label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btn-start-online-game" class="btn btn-success" style="font-size: 16px; padding: 10px 24px;">
+              🚀 Spiel starten
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Online-Raum beitreten Modal -->
+      <div id="modal-join-room" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>🚪 Online-Raum beitreten</h3>
+            <button id="btn-close-join-modal" class="btn-close">&times;</button>
+          </div>
+          <div class="modal-body">
+            <p style="margin-bottom: 12px; color: #94a3b8;">Gib die 6-stellige Raumnummer aus deiner Einladung ein:</p>
+            <input type="text" id="input-join-code" class="modal-input" maxlength="6" placeholder="z. B. 482910" style="text-align: center; font-size: 24px; letter-spacing: 4px; font-weight: 700;" />
+            <div id="join-status-msg" class="join-status" style="margin-top: 10px; font-size: 14px; text-align: center;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btn-submit-join" class="btn btn-primary" style="font-size: 16px; padding: 10px 24px;">
+              Beitreten
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-modal Siegesbanner in der Bildschirmmitte -->
+      <div id="victory-banner" class="victory-banner hidden">
+        <div class="victory-content">
+          <button id="btn-close-victory" class="victory-close-btn" title="Banner schließen">&times;</button>
+          <div class="victory-icon-large">🏆</div>
+          <div class="victory-title" id="victory-title">Herzlichen Glückwunsch!<br />Du hast gewonnen!</div>
+          <div class="victory-subtitle" id="victory-subtitle">Du hast alle deine Spielsteine abgelegt und den 1. Platz erreicht!</div>
+          <div class="victory-actions">
+            <button id="btn-victory-new-game" class="btn btn-success btn-large">🔄 Neues Spiel starten</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
