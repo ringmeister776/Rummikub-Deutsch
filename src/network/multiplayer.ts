@@ -103,7 +103,7 @@ export class MultiplayerManager {
           // 이미 방 번호가 사용 중인 경우 재시도
           this.createRoom().then(resolve).catch(reject);
         } else {
-          this.onError?.(`방 생성 실패: ${err.message}`);
+          this.onError?.(`Raumerstellung fehlgeschlagen: ${err.message}`);
           reject(err);
         }
       });
@@ -147,21 +147,21 @@ export class MultiplayerManager {
         });
 
         conn.on('close', () => {
-          this.onError?.('호스트와의 연결이 끊어졌습니다.');
+          this.onError?.('Verbindung zum Host wurde getrennt.');
           this.disconnect();
         });
 
         conn.on('error', (err) => {
-          this.onError?.(`연결 에러: ${err.message}`);
+          this.onError?.(`Verbindungsfehler: ${err.message}`);
           reject(err);
         });
       });
 
       this.peer.on('error', (err) => {
         if (err.type === 'peer-unavailable') {
-          this.onError?.('방을 찾을 수 없습니다. 방 번호를 확인해 주세요.');
+          this.onError?.('Raum nicht gefunden. Bitte prüfe die Raumnummer.');
         } else {
-          this.onError?.(`참가 실패: ${err.message}`);
+          this.onError?.(`Beitritt fehlgeschlagen: ${err.message}`);
         }
         reject(err);
       });
@@ -178,8 +178,8 @@ export class MultiplayerManager {
         conn.send({
           type: 'TURN_ERROR',
           senderId: 'host',
-          senderName: '시스템',
-          payload: { error: '방 인원이 가득 찼습니다 (최대 4인).' },
+          senderName: 'System',
+          payload: { error: 'Der Raum ist voll (max. 4 Spieler).' },
         });
         setTimeout(() => conn.close(), 500);
       });
@@ -298,7 +298,7 @@ export class MultiplayerManager {
         type: 'ROOM_CLOSED',
         senderId: this.myPeerId,
         senderName: this.myName,
-        payload: { reason: '방장이 방을 종료했습니다.' },
+        payload: { reason: 'Der Host hat den Raum geschlossen.' },
       });
     } else {
       this.sendMessageToHost({
