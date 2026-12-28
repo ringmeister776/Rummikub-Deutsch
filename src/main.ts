@@ -105,7 +105,7 @@ function setOnlineUIState(isOnline: boolean, roomCode?: string): void {
     btnNewGame.classList.add('hidden');
     botSelectWrapEl.style.display = 'none';
     onlineRoomBadgeEl.classList.remove('hidden');
-    onlineRoomTextEl.textContent = `방 #${roomCode || net.roomCode} (${net.isHost ? '방장' : '참가자'})`;
+    onlineRoomTextEl.textContent = `Raum #${roomCode || net.roomCode} (${net.isHost ? 'Host' : 'Teilnehmer'})`;
     sliderMeldScoreEl.disabled = !net.isHost;
   } else {
     btnLeaveRoom.classList.add('hidden');
@@ -122,11 +122,11 @@ function setOnlineUIState(isOnline: boolean, roomCode?: string): void {
 function showVictoryBanner(winner: Player): void {
   const isMe = winner.id === myPlayerId;
   if (isMe) {
-    victoryTitleEl.innerHTML = '축하합니다!<br />승리하셨습니다!';
-    victorySubtitleEl.textContent = `${net.myName}님이 모든 타일을 가장 먼저 내려놓아 최종 1등을 달성했습니다!`;
+    victoryTitleEl.innerHTML = 'Herzlichen Glückwunsch!<br />Sie haben gewonnen!';
+    victorySubtitleEl.textContent = `${net.myName} hat als Erster alle Steine abgelegt und den 1. Platz erreicht!`;
   } else {
-    victoryTitleEl.innerHTML = `${winner.name}님이<br />승리했습니다!`;
-    victorySubtitleEl.textContent = '게임이 종료되었습니다. 멋진 승부였습니다!';
+    victoryTitleEl.innerHTML = `${winner.name} hat<br />gewonnen!`;
+    victorySubtitleEl.textContent = 'Das Spiel ist beendet. Ein großartiges Match!';
   }
   victoryBannerEl.classList.remove('hidden');
 }
@@ -149,7 +149,7 @@ function initOfflineGame(): void {
     game.players[0].name = net.myName;
   }
   renderAll();
-  showNotification(`🎮 1인용 게임이 시작되었습니다! (봇 ${botCount}명)`, 'info');
+  showNotification(`🎮 Einzelspieler-Spiel gestartet! (${botCount} Bots)`, 'info');
 }
 
 // ================== 렌더링 함수들 ==================
@@ -177,18 +177,18 @@ function renderHeader(): void {
 
   if (isOnlineMode) {
     if (current.id === myPlayerId) {
-      turnPlayerNameEl.textContent = `⭐ 내 턴 (${net.myName})! 타일을 내세요`;
+      turnPlayerNameEl.textContent = `⭐ Mein Zug (${net.myName})! Lege Steine ab`;
       currentTurnBadgeEl.className = 'current-turn-badge';
     } else {
-      turnPlayerNameEl.textContent = `⏳ ${current.name} 차례 진행 중...`;
+      turnPlayerNameEl.textContent = `⏳ ${current.name} ist am Zug...`;
       currentTurnBadgeEl.className = 'current-turn-badge ai-turn';
     }
   } else {
     if (current.isAi) {
-      turnPlayerNameEl.textContent = `🤖 ${current.name} 생각 중...`;
+      turnPlayerNameEl.textContent = `🤖 ${current.name} denkt nach...`;
       currentTurnBadgeEl.className = 'current-turn-badge ai-turn';
     } else {
-      turnPlayerNameEl.textContent = `👤 내 턴 (${net.myName})`;
+      turnPlayerNameEl.textContent = `👤 Mein Zug (${net.myName})`;
       currentTurnBadgeEl.className = 'current-turn-badge';
     }
   }
@@ -208,13 +208,13 @@ function renderPlayers(): void {
     if (player.isAi) avatar = '🤖';
     else if (isMe) avatar = '⭐';
 
-    const meldBadge = player.hasInitialMeld ? '✓ 등록완료' : '미등록';
+    const meldBadge = player.hasInitialMeld ? '✓ Angemeldet' : 'Nicht angemeldet';
 
     card.innerHTML = `
       <div class="player-avatar">${avatar}</div>
       <div class="player-meta">
-        <span class="p-name">${player.name}${isMe && !player.name.includes('(나)') ? ' (나)' : ''}</span>
-        <span class="p-info">${player.hand.length}장 | ${meldBadge}</span>
+        <span class="p-name">${player.name}${isMe && !player.name.includes('(Ich)') ? ' (Ich)' : ''}</span>
+        <span class="p-info">${player.hand.length} Steine | ${meldBadge}</span>
       </div>
     `;
 
@@ -230,7 +230,7 @@ function renderBoard(): void {
   if (activeSets.length === 0) {
     const emptyMsg = document.createElement('div');
     emptyMsg.className = 'empty-board-msg';
-    emptyMsg.innerHTML = `보드에 등록된 세트가 없습니다.<br />첫 등록(자신의 타일 합계 ${game.initialMeldThreshold}점 이상)을 완성해 등록하세요!`;
+    emptyMsg.innerHTML = `Keine Sätze auf dem Brett.<br />Schließe deine erste Anmeldung (eigene Steine mit mindestens ${game.initialMeldThreshold} Punkten) ab und melde sie an!`;
     boardContainerEl.appendChild(emptyMsg);
     return;
   }
@@ -245,9 +245,9 @@ function renderBoard(): void {
     const validation = validateTileSet(set);
     if (!validation.valid) {
       setEl.classList.add('invalid');
-      setEl.title = validation.reason || '규칙에 맞지 않는 세트입니다.';
+      setEl.title = validation.reason || 'Dieser Satz entspricht nicht den Regeln.';
     } else {
-      setEl.title = `${validation.type === 'group' ? '그룹' : '런'} (합: ${validation.score}점)`;
+      setEl.title = `${validation.type === 'group' ? 'Gruppe' : 'Reihe'} (Summe: ${validation.score} Punkte)`;
     }
 
     set.forEach((tile, tIdx) => {
@@ -332,61 +332,61 @@ function updateInitialMeldUI(): void {
     // 첫 등록 완료 후: 슬라이더 패널 숨김
     initialMeldPanelEl.classList.add('hidden');
     meldStatusEl.className = 'badge badge-melded';
-    meldStatusEl.textContent = '첫 등록 완료 (자유 조합 가능)';
+    meldStatusEl.textContent = 'Erste Anmeldung abgeschlossen (freie Kombination möglich)';
 
     if (selectedTiles.length === 0) {
       newSetZoneEl.classList.remove('valid-meld');
       newSetIconEl.textContent = '➕';
-      newSetTextEl.textContent = '새 세트 만들기';
-      newSetZoneEl.title = '타일을 여기로 드래그하거나, 거치대/보드에서 타일을 클릭하여 선택한 후 눌러 세트를 만듭니다';
+      newSetTextEl.textContent = 'Neuen Satz erstellen';
+      newSetZoneEl.title = 'Ziehe Steine hierher oder klicke Steine auf der Ablage/ dem Brett an und drücke dann, um einen Satz zu erstellen';
     } else {
       const validation = validateTileSet(selectedTiles);
       const score = validation.score ?? 0;
       if (validation.valid) {
         newSetZoneEl.classList.add('valid-meld');
         newSetIconEl.textContent = '✨';
-        newSetTextEl.textContent = `새 세트 등록 (${score}점)`;
-        newSetZoneEl.title = `유효한 세트입니다 (${validation.type === 'group' ? '그룹' : '런'}, ${score}점). 클릭하여 보드에 등록!`;
+        newSetTextEl.textContent = `Neuen Satz anmelden (${score} Punkte)`;
+        newSetZoneEl.title = `Gültiger Satz (${validation.type === 'group' ? 'Gruppe' : 'Reihe'}, ${score} Punkte). Klicken zum Anmelden auf dem Brett!`;
       } else {
         newSetZoneEl.classList.remove('valid-meld');
         newSetIconEl.textContent = '➕';
-        newSetTextEl.textContent = `새 세트 만들기 (${selectedTiles.length}장)`;
-        newSetZoneEl.title = `규칙 위반: ${validation.reason || '런 또는 그룹 아님'}`;
+        newSetTextEl.textContent = `Neuen Satz erstellen (${selectedTiles.length} Steine)`;
+        newSetZoneEl.title = `Regelverstoß: ${validation.reason || 'Keine Reihe oder Gruppe'}`;
       }
     }
   } else {
     // 첫 등록 전: 슬라이더 패널 표시
     initialMeldPanelEl.classList.remove('hidden');
     meldStatusEl.className = 'badge badge-unmelded';
-    meldStatusEl.textContent = threshold === 0 ? '첫 등록 필요 (제한 없음)' : `첫 등록 필요 (${threshold}점 이상)`;
+    meldStatusEl.textContent = threshold === 0 ? 'Erste Anmeldung erforderlich (keine Einschränkung)' : `Erste Anmeldung erforderlich (mind. ${threshold} Punkte)`;
 
     if (boardTiles.length > 0) {
       newSetZoneEl.classList.remove('valid-meld');
       newSetIconEl.textContent = '➕';
-      newSetTextEl.textContent = '거치대 타일만 사용 가능';
-      newSetZoneEl.title = '첫 등록은 자신의 거치대 타일로만 가능합니다.';
+      newSetTextEl.textContent = 'Nur Steine von der Ablage verwendbar';
+      newSetZoneEl.title = 'Die erste Anmeldung ist nur mit eigenen Steinen von der Ablage möglich.';
     } else if (rackTiles.length === 0) {
       newSetZoneEl.classList.remove('valid-meld');
       newSetIconEl.textContent = '➕';
-      newSetTextEl.textContent = '새 세트 만들기';
-      newSetZoneEl.title = '거치대에서 타일을 클릭해 올린 후 누르면 첫 등록됩니다';
+      newSetTextEl.textContent = 'Neuen Satz erstellen';
+      newSetZoneEl.title = 'Klicke Steine auf der Ablage an und drücke dann, um sie anzumelden';
     } else {
       const validation = validateTileSet(rackTiles);
       const score = validation.score ?? 0;
       if (validation.valid && score >= threshold) {
         newSetZoneEl.classList.add('valid-meld');
         newSetIconEl.textContent = '✨';
-        newSetTextEl.textContent = `첫 등록하기 (${score}점)`;
-        newSetZoneEl.title = `유효한 세트입니다 (${score}점). 클릭하여 첫 등록!`;
+        newSetTextEl.textContent = `Erste Anmeldung (${score} Punkte)`;
+        newSetZoneEl.title = `Gültiger Satz (${score} Punkte). Klicken für die erste Anmeldung!`;
       } else {
         newSetZoneEl.classList.remove('valid-meld');
         newSetIconEl.textContent = '➕';
         if (!validation.valid) {
-          newSetTextEl.textContent = `새 세트 만들기 (${rackTiles.length}장)`;
-          newSetZoneEl.title = `규칙 위반: ${validation.reason || '런 또는 그룹 아님'}`;
+          newSetTextEl.textContent = `Neuen Satz erstellen (${rackTiles.length} Steine)`;
+          newSetZoneEl.title = `Regelverstoß: ${validation.reason || 'Keine Reihe oder Gruppe'}`;
         } else {
-          newSetTextEl.textContent = `첫 등록 점수 부족 (${score}점 / ${threshold}점)`;
-          newSetZoneEl.title = `첫 등록 점수 부족: 현재 ${score}점 / 필요: ${threshold}점 이상`;
+          newSetTextEl.textContent = `Punkte für erste Anmeldung zu niedrig (${score} / ${threshold} Punkte)`;
+          newSetZoneEl.title = `Punkte für erste Anmeldung zu niedrig: aktuell ${score} Punkte / benötigt: mind. ${threshold} Punkte`;
         }
       }
     }
@@ -452,19 +452,19 @@ function createTileElement(tile: Tile, sourceInfo: DragSource): HTMLElement {
   if (isRack) {
     if (!me.hasInitialMeld) {
       el.draggable = false;
-      el.title = '클릭하여 첫 등록 세트로 선택/해제';
+      el.title = 'Klicken, um für die erste Anmeldung auszuwählen/abzuwählen';
     } else {
       el.draggable = isMyTurn() && !isProcessingTurn;
-      el.title = '클릭: 새 세트 등록 선택/해제 | 드래그: 원하는 위치로 직접 이동';
+      el.title = 'Klicken: für neuen Satz auswählen/abwählen | Ziehen: direkt an gewünschte Position verschieben';
     }
   } else {
     // 보드 타일
     if (!me.hasInitialMeld) {
       el.draggable = false;
-      el.title = `보드 타일 (첫 등록 ${game.initialMeldThreshold}점 완료 후 사용 가능)`;
+      el.title = `Brettstein (verfügbar nach erster Anmeldung mit ${game.initialMeldThreshold} Punkten)`;
     } else {
       el.draggable = isMyTurn() && !isProcessingTurn;
-      el.title = '클릭: 새 세트 구성용 선택/해제 | 드래그: 다른 세트로 이동';
+      el.title = 'Klicken: für neuen Satz auswählen/abwählen | Ziehen: zu anderem Satz verschieben';
     }
   }
 
@@ -485,7 +485,7 @@ function createTileElement(tile: Tile, sourceInfo: DragSource): HTMLElement {
     // 보드 타일 클릭 시 첫 등록 완료 여부 확인
     if (!isRack && !me.hasInitialMeld) {
       showNotification(
-        `💡 첫 등록은 자신의 거치대 타일로만 진행해야 합니다. (${game.initialMeldThreshold}점 이상 첫 등록 후 보드 타일을 조합할 수 있습니다.)`,
+        `💡 Die erste Anmeldung muss nur mit eigenen Steinen von der Ablage erfolgen. (Nach der ersten Anmeldung mit mind. ${game.initialMeldThreshold} Punkten können Brettsteine kombiniert werden.)`,
         'warning'
       );
       return;
@@ -508,12 +508,12 @@ function createTileElement(tile: Tile, sourceInfo: DragSource): HTMLElement {
     }
     if (isRack && !me.hasInitialMeld) {
       e.preventDefault();
-      showNotification('💡 첫 등록은 타일을 클릭하여 [새 세트 만들기] 버튼으로 진행하세요.', 'info');
+      showNotification('💡 Klicke die Steine für die erste Anmeldung an und nutze die Schaltfläche [Neuen Satz erstellen].', 'info');
       return;
     }
     if (!isRack && !me.hasInitialMeld) {
       e.preventDefault();
-      showNotification('💡 첫 등록 완료 전에는 보드 타일을 움직일 수 없습니다.', 'warning');
+      showNotification('💡 Vor Abschluss der ersten Anmeldung können Brettsteine nicht bewegt werden.', 'warning');
       return;
     }
     isTileDragging = true;
@@ -589,7 +589,7 @@ rackContainerEl.addEventListener('drop', (e) => {
 function handleDropOnSet(source: DragSource, targetSetIndex: number): void {
   const me = getMyPlayer();
   if (source.location === 'rack' && !me.hasInitialMeld) {
-    showNotification('💡 첫 등록 전에는 거치대 타일을 클릭하여 [새 세트 만들기] 버튼으로 등록해야 합니다.', 'warning');
+    showNotification('💡 Vor der ersten Anmeldung müssen Ablage-Steine per Klick und [Neuen Satz erstellen] angemeldet werden.', 'warning');
     return;
   }
   let tileToMove: Tile | null = null;
@@ -612,7 +612,7 @@ function handleDropOnSet(source: DragSource, targetSetIndex: number): void {
 function handleDropOnNewSet(source: DragSource): void {
   const me = getMyPlayer();
   if (source.location === 'rack' && !me.hasInitialMeld) {
-    showNotification('💡 첫 등록 전에는 거치대 타일을 클릭하여 [새 세트 만들기] 버튼으로 등록해야 합니다.', 'warning');
+    showNotification('💡 Vor der ersten Anmeldung müssen Ablage-Steine per Klick und [Neuen Satz erstellen] angemeldet werden.', 'warning');
     return;
   }
   let tileToMove: Tile | null = null;
@@ -650,7 +650,7 @@ function handleDropOnRack(source: DragSource): void {
 // 첫 등록 슬라이더 핸들러 (0, 10, 20, 30점)
 sliderMeldScoreEl.addEventListener('input', () => {
   if (isOnlineMode && !net.isHost) {
-    showNotification('온라인 대전에서는 방장만 첫 등록 점수를 변경할 수 있습니다.', 'warning');
+    showNotification('Im Online-Duell kann nur der Host die Punkte für die erste Anmeldung ändern.', 'warning');
     sliderMeldScoreEl.value = game.initialMeldThreshold.toString();
     return;
   }
@@ -668,7 +668,7 @@ sliderMeldScoreEl.addEventListener('input', () => {
 // 새 세트 만들기 / 세트 등록 통합 버튼 클릭 핸들러
 newSetZoneEl.addEventListener('click', () => {
   if (isProcessingTurn || !isMyTurn()) {
-    showNotification('현재 차례가 아니거나 턴 처리 중입니다.', 'warning');
+    showNotification('Du bist nicht am Zug oder der Zug wird gerade verarbeitet.', 'warning');
     return;
   }
   const me = getMyPlayer();
@@ -677,7 +677,7 @@ newSetZoneEl.addEventListener('click', () => {
   // 1. 선택된 타일이 없을 때 클릭: 친절한 안내 표시
   if (selectedTiles.length === 0) {
     showNotification(
-      '💡 거치대나 보드에서 타일을 클릭하여 선택한 후 누르거나, 타일을 여기로 드래그하세요.',
+      '💡 Klicke Steine auf der Ablage oder dem Brett an und drücke dann, oder ziehe Steine hierher.',
       'info'
     );
     return;
@@ -686,7 +686,7 @@ newSetZoneEl.addEventListener('click', () => {
   // 2. 첫 등록 전인데 보드 타일이 포함된 경우 방지
   if (!me.hasInitialMeld && boardTiles.length > 0) {
     showNotification(
-      `⚠️ 첫 등록은 자신의 거치대 타일로만 진행해야 합니다. (${game.initialMeldThreshold}점 이상 첫 등록 완료 후 보드 타일 사용 가능)`,
+      `⚠️ Die erste Anmeldung muss nur mit eigenen Steinen von der Ablage erfolgen. (Nach der ersten Anmeldung mit mind. ${game.initialMeldThreshold} Punkten sind Brettsteine nutzbar)`,
       'warning'
     );
     return;
@@ -694,7 +694,7 @@ newSetZoneEl.addEventListener('click', () => {
 
   // 3. 세트 타일 수 검사 (최소 3장 이상)
   if (selectedTiles.length < 3) {
-    showNotification('⚠️ 세트는 최소 3장 이상의 타일로 구성되어야 합니다.', 'warning');
+    showNotification('⚠️ Ein Satz muss aus mindestens 3 Steinen bestehen.', 'warning');
     return;
   }
 
@@ -702,7 +702,7 @@ newSetZoneEl.addEventListener('click', () => {
   const validation = validateTileSet(selectedTiles);
   if (!validation.valid) {
     showNotification(
-      `⚠️ 규칙에 맞지 않는 세트입니다: ${validation.reason || '동일 숫자 다른 색상 3~4개 또는 동일 색상 연속 숫자 3개 이상이어야 합니다.'}`,
+      `⚠️ Regelwidriger Satz: ${validation.reason || 'Es müssen 3–4 gleiche Zahlen in verschiedenen Farben oder mindestens 3 aufeinanderfolgende Zahlen derselben Farbe sein.'}`,
       'error'
     );
     return;
@@ -715,7 +715,7 @@ newSetZoneEl.addEventListener('click', () => {
     // 첫 등록 전: 기준 점수 이상 확인 필요
     if (score < game.initialMeldThreshold) {
       showNotification(
-        `⚠️ 첫 등록 기준 점수(${game.initialMeldThreshold}점) 이상이어야 합니다. (현재 선택한 세트: ${score}점)`,
+        `⚠️ Die erste Anmeldung muss mindestens ${game.initialMeldThreshold} Punkte erreichen. (Aktuell gewählter Satz: ${score} Punkte)`,
         'warning'
       );
       return;
@@ -729,7 +729,7 @@ newSetZoneEl.addEventListener('click', () => {
     selectedTileIds.clear();
 
     showNotification(
-      `🎉 첫 등록 성공! (${validation.type === 'group' ? '그룹' : '런'}, ${score}점) 이제 자유롭게 조합하고 [턴 확정]을 누르세요.`,
+      `🎉 Erste Anmeldung erfolgreich! (${validation.type === 'group' ? 'Gruppe' : 'Reihe'}, ${score} Punkte) Kombiniere nun frei und drücke [Zug bestätigen].`,
       'success'
     );
   } else {
@@ -752,13 +752,13 @@ newSetZoneEl.addEventListener('click', () => {
     const fromBoardCount = boardTiles.length;
     let detailMsg = '';
     if (fromRackCount > 0 && fromBoardCount > 0) {
-      detailMsg = ` (거치대 ${fromRackCount}장 + 보드 ${fromBoardCount}장)`;
+      detailMsg = ` (Ablage ${fromRackCount} Steine + Brett ${fromBoardCount} Steine)`;
     } else if (fromBoardCount > 0) {
-      detailMsg = ` (보드 ${fromBoardCount}장 재배치)`;
+      detailMsg = ` (Brett ${fromBoardCount} Steine neu angeordnet)`;
     }
 
     showNotification(
-      `✨ 새 세트 등록 성공! (${validation.type === 'group' ? '그룹' : '런'}, ${score}점)${detailMsg}`,
+      `✨ Neuer Satz erfolgreich angemeldet! (${validation.type === 'group' ? 'Gruppe' : 'Reihe'}, ${score} Punkte)${detailMsg}`,
       'success'
     );
   }
@@ -785,7 +785,7 @@ btnReset.addEventListener('click', () => {
   selectedTileIds.clear();
   game.resetTurn();
   renderAll();
-  showNotification('이번 턴에 놓은 타일이 모두 원상복구되었습니다.', 'info');
+  showNotification('Alle in diesem Zug gelegten Steine wurden zurückgesetzt.', 'info');
 });
 
 // 타일 1장 뽑기 (Pass)
@@ -806,7 +806,7 @@ btnDraw.addEventListener('click', () => {
         senderId: myPlayerId,
         senderName: net.myName,
       });
-      showNotification('타일 뽑기를 요청했습니다...', 'info');
+      showNotification('Steinziehen angefordert...', 'info');
     }
   } else {
     // 오프라인
@@ -819,7 +819,7 @@ btnDraw.addEventListener('click', () => {
 
 function handleDrawOutcome(res: { success: boolean; tile?: Tile; error?: string }): void {
   if (res.success && res.tile) {
-    showNotification(`타일 1장을 뽑았습니다. [${res.tile.isJoker ? '조커' : `${res.tile.color} ${res.tile.value}`}]`, 'info');
+    showNotification(`1 Stein gezogen. [${res.tile.isJoker ? 'Joker' : `${res.tile.color} ${res.tile.value}`}]`, 'info');
   } else if (res.error) {
     showNotification(res.error, 'error');
   }
@@ -844,7 +844,7 @@ btnEndTurn.addEventListener('click', () => {
       // 게스트: 로컬 보드 검증 먼저 수행 후 호스트에게 전송
       const validation = validateBoard(game.board);
       if (!validation.valid) {
-        showNotification('⚠️ 보드에 유효하지 않은 세트가 있습니다. 규칙을 확인하세요.', 'error');
+        showNotification('⚠️ Auf dem Brett befinden sich ungültige Sätze. Prüfe die Regeln.', 'error');
         renderBoard();
         return;
       }
@@ -858,7 +858,7 @@ btnEndTurn.addEventListener('click', () => {
           hand: getMyPlayer().hand,
         },
       });
-      showNotification('턴 완료 검증 요청 중...', 'info');
+      showNotification('Zugabschluss wird geprüft...', 'info');
     }
   } else {
     // 오프라인
@@ -879,7 +879,7 @@ function handleTurnSuccess(): void {
   if (game.isGameOver && game.winner) {
     showVictoryBanner(game.winner);
   } else {
-    showNotification('턴을 확정했습니다! 다음 플레이어로 넘어갑니다.', 'success');
+    showNotification('Zug bestätigt! Der nächste Spieler ist am Zug.', 'success');
   }
 }
 
@@ -952,7 +952,7 @@ net.onMessageReceived = (msg: NetworkMessage) => {
     modalJoinRoom.classList.add('hidden');
     modalCreateRoom.classList.add('hidden');
     renderAll();
-    showNotification('🎮 온라인 멀티플레이어 게임이 시작되었습니다!', 'success');
+    showNotification('🎮 Online-Multiplayer-Spiel gestartet!', 'success');
   } else if (msg.type === 'SYNC_BOARD') {
     // 실시간 보드 및 턴 동기화
     game.board = msg.payload.board;
@@ -1000,7 +1000,7 @@ net.onMessageReceived = (msg: NetworkMessage) => {
         net.sendTo(guestPlayer.id, {
           type: 'TURN_ERROR',
           senderId: 'host',
-          senderName: '호스트',
+          senderName: 'Host',
           payload: { error: res.error },
         });
         game.resetTurn();
@@ -1011,14 +1011,14 @@ net.onMessageReceived = (msg: NetworkMessage) => {
       checkAndRunOnlineAiTurns();
     }
   } else if (msg.type === 'ROOM_CLOSED') {
-    showNotification(`⚠️ ${msg.payload?.reason || '방장이 방을 종료했습니다.'}`, 'error');
+    showNotification(`⚠️ ${msg.payload?.reason || 'Der Host hat den Raum geschlossen.'}`, 'error');
     initOfflineGame();
   } else if (msg.type === 'LEAVE_ROOM' && net.isHost) {
     const leavingPlayer = game.players.find((p) => p.id === msg.senderId);
     if (leavingPlayer) {
-      leavingPlayer.name = `${leavingPlayer.name} (봇 전환)`;
+      leavingPlayer.name = `${leavingPlayer.name} (Bot-Übernahme)`;
       leavingPlayer.isAi = true;
-      showNotification(`👤 ${msg.senderName}님이 퇴장하여 AI 봇으로 전환되었습니다.`, 'info');
+      showNotification(`👤 ${msg.senderName} hat den Raum verlassen und wurde in einen KI-Bot umgewandelt.`, 'info');
       broadcastGameState();
       checkAndRunOnlineAiTurns();
     }
@@ -1045,7 +1045,7 @@ async function checkAndRunOnlineAiTurns(): Promise<void> {
     const timerInterval = window.setInterval(() => {
       const elapsed = Math.floor((Date.now() - botStartTime) / 1000);
       const remaining = Math.max(0, budgetSec - elapsed);
-      turnPlayerNameEl.textContent = `🤖 ${bot.name} 생각 중... (${remaining}초 남음)`;
+      turnPlayerNameEl.textContent = `🤖 ${bot.name} denkt nach... (${remaining} Sek. übrig)`;
     }, 250);
 
     try {
@@ -1086,7 +1086,7 @@ btnSaveName.addEventListener('click', () => {
       game.players[0].name = newName;
       renderPlayers();
     }
-    showNotification(`이름이 '${newName}'(으)로 저장되었습니다.`, 'success');
+    showNotification(`Name wurde als '${newName}' gespeichert.`, 'success');
   }
   modalName.classList.add('hidden');
 });
@@ -1094,35 +1094,35 @@ btnSaveName.addEventListener('click', () => {
 // 방 만들기 (호스트)
 btnOnlineCreate.addEventListener('click', async () => {
   try {
-    showNotification('온라인 방 생성 중...', 'info');
+    showNotification('Online-Raum wird erstellt...', 'info');
     const roomCode = await net.createRoom();
     createdRoomCodeEl.textContent = roomCode;
     renderParticipantList(net.participants);
     modalCreateRoom.classList.remove('hidden');
   } catch (err: any) {
-    showNotification(`방 생성 오류: ${err.message || err}`, 'error');
+    showNotification(`Fehler beim Erstellen des Raums: ${err.message || err}`, 'error');
   }
 });
 btnCloseCreateModal.addEventListener('click', () => {
-  if (confirm('대기실을 닫고 방 생성을 취소하시겠습니까?')) {
+  if (confirm('Wartezimmer schließen und Raumerstellung abbrechen?')) {
     net.leaveRoom();
     setOnlineUIState(false);
     modalCreateRoom.classList.add('hidden');
-    showNotification('방 생성이 취소되었습니다.', 'info');
+    showNotification('Raumerstellung abgebrochen.', 'info');
   }
 });
 
 // 방 코드 복사
 btnCopyCode.addEventListener('click', () => {
   navigator.clipboard.writeText(net.roomCode);
-  showNotification(`방 번호 [${net.roomCode}]가 클립보드에 복사되었습니다!`, 'success');
+  showNotification(`Raumnummer [${net.roomCode}] in die Zwischenablage kopiert!`, 'success');
 });
 
 // 초대 링크 복사
 btnCopyLink.addEventListener('click', () => {
   const url = `${window.location.origin}${window.location.pathname}?room=${net.roomCode}`;
   navigator.clipboard.writeText(url);
-  showNotification('초대 링크가 복사되었습니다! 친구에게 공유하세요.', 'success');
+  showNotification('Einladungslink kopiert! Teile ihn mit deinen Freunden.', 'success');
 });
 
 // 호스트: 대기실 참가자 변경 감지
@@ -1138,8 +1138,8 @@ function renderParticipantList(participants: RoomParticipant[]): void {
     const li = document.createElement('li');
     li.className = `participant-item ${p.id === net.myPeerId ? 'me' : ''}`;
     li.innerHTML = `
-      <span>👤 ${p.name} ${p.id === net.myPeerId ? '(나)' : ''}</span>
-      ${p.isHost ? '<span class="host-tag">방장</span>' : '<span style="color:#94a3b8;font-size:12px;">참가자</span>'}
+      <span>👤 ${p.name} ${p.id === net.myPeerId ? '(Ich)' : ''}</span>
+      ${p.isHost ? '<span class="host-tag">Host</span>' : '<span style="color:#94a3b8;font-size:12px;">Teilnehmer</span>'}
     `;
     participantListEl.appendChild(li);
   });
@@ -1173,12 +1173,12 @@ btnStartOnlineGame.addEventListener('click', () => {
   if (chkFillBots.checked && game.players.length < 4) {
     const needed = 4 - game.players.length;
     const botConfigs: { name: string; difficulty: 'beginner' | 'intermediate' | 'expert' }[] = [
-      { name: '루키봇(초급)', difficulty: 'beginner' },
-      { name: '베테랑봇(중급)', difficulty: 'intermediate' },
-      { name: '마스터봇(고급)', difficulty: 'expert' },
+      { name: 'Rookie-Bot (Anfänger)', difficulty: 'beginner' },
+      { name: 'Veteran-Bot (Mittel)', difficulty: 'intermediate' },
+      { name: 'Master-Bot (Fortgeschritten)', difficulty: 'expert' },
     ];
     for (let b = 0; b < needed; b++) {
-      const config = botConfigs[b] || { name: `봇 ${b + 1}`, difficulty: 'beginner' };
+      const config = botConfigs[b] || { name: `Bot ${b + 1}`, difficulty: 'beginner' };
       game.players.push({
         id: `bot-${b + 1}`,
         name: config.name,
@@ -1221,7 +1221,7 @@ btnStartOnlineGame.addEventListener('click', () => {
   modalCreateRoom.classList.add('hidden');
   setOnlineUIState(true, net.roomCode);
   renderAll();
-  showNotification('🚀 온라인 멀티플레이어 게임이 시작되었습니다!', 'success');
+  showNotification('🚀 Online-Multiplayer-Spiel gestartet!', 'success');
 });
 
 // 방 참가하기 (게스트)
@@ -1242,30 +1242,30 @@ btnSubmitJoin.addEventListener('click', async () => {
   const code = inputJoinCode.value.trim();
   if (code.length !== 6 || !/^\d{6}$/.test(code)) {
     joinStatusMsg.className = 'join-status error';
-    joinStatusMsg.textContent = '6자리 숫자를 입력해 주세요.';
+    joinStatusMsg.textContent = 'Bitte gib eine 6-stellige Zahl ein.';
     return;
   }
 
   try {
     joinStatusMsg.className = 'join-status loading';
-    joinStatusMsg.textContent = '방에 접속 중입니다...';
+    joinStatusMsg.textContent = 'Verbinde mit dem Raum...';
     await net.joinRoom(code);
     setOnlineUIState(true, code);
     joinStatusMsg.className = 'join-status success';
-    joinStatusMsg.textContent = '연결 성공! 방장이 게임을 시작하기를 기다리는 중...';
+    joinStatusMsg.textContent = 'Verbindung erfolgreich! Warte darauf, dass der Host das Spiel startet...';
   } catch (err: any) {
     joinStatusMsg.className = 'join-status error';
-    joinStatusMsg.textContent = '방 연결 실패. 방 번호를 확인해 주세요.';
+    joinStatusMsg.textContent = 'Verbindung fehlgeschlagen. Bitte prüfe die Raumnummer.';
   }
 });
 
 // 온라인 방 나가기 버튼
 btnLeaveRoom.addEventListener('click', () => {
-  if (confirm('정말 방에서 나가시겠습니까? 진행 중인 온라인 게임이 종료됩니다.')) {
+  if (confirm('Möchtest du den Raum wirklich verlassen? Das laufende Online-Spiel wird beendet.')) {
     net.leaveRoom();
     setOnlineUIState(false);
     initOfflineGame();
-    showNotification('온라인 방에서 퇴장했습니다. 1인용 모드로 전환되었습니다.', 'info');
+    showNotification('Online-Raum verlassen. Wechsel in den Einzelspieler-Modus.', 'info');
   }
 });
 
@@ -1276,7 +1276,7 @@ btnModalOk.addEventListener('click', () => rulesModal.classList.add('hidden'));
 
 // 새 게임 버튼 (오프라인 1인용)
 btnNewGame.addEventListener('click', () => {
-  if (confirm('새 1인용 게임을 시작하시겠습니까? (진행 중인 게임은 종료됩니다)')) {
+  if (confirm('Neues Einzelspieler-Spiel starten? (Das laufende Spiel wird beendet)')) {
     net.disconnect();
     initOfflineGame();
   }
@@ -1293,7 +1293,7 @@ btnVictoryNewGame.addEventListener('click', () => {
     if (net.isHost) {
       modalCreateRoom.classList.remove('hidden');
     } else {
-      showNotification('방장이 새 게임을 시작하기를 기다리는 중입니다.', 'info');
+      showNotification('Warte darauf, dass der Host ein neues Spiel startet.', 'info');
     }
   } else {
     initOfflineGame();
@@ -1342,7 +1342,7 @@ function toggleFullscreen(): void {
 
 function handleFullscreenFallback(): void {
   showNotification(
-    '💡 아이폰 Safari는 [공유] ➡️ [홈 화면에 추가]를 하시면 브라우저 바 없는 100% 전체화면 앱으로 실행됩니다!',
+    '💡 Bei iPhone Safari: [Teilen] ➡️ [Zum Home-Bildschirm] hinzufügen, um die App im 100% Vollbildmodus ohne Browserleiste zu starten!',
     'info'
   );
 }
@@ -1352,7 +1352,7 @@ function handleFullscreenFallback(): void {
     const doc = document as any;
     const isFs = !!(doc.fullscreenElement || doc.webkitFullscreenElement);
     btnFullscreen.textContent = isFs ? '✖' : '⛶';
-    btnFullscreen.title = isFs ? '전체화면 종료' : '전체화면 전환';
+    btnFullscreen.title = isFs ? 'Vollbild beenden' : 'Vollbild umschalten';
   });
 });
 
@@ -1387,7 +1387,7 @@ async function processAiTurns(): Promise<void> {
     const timerInterval = window.setInterval(() => {
       const elapsed = Math.floor((Date.now() - botStartTime) / 1000);
       const remaining = Math.max(0, budgetSec - elapsed);
-      turnPlayerNameEl.textContent = `🤖 ${bot.name} 생각 중... (${remaining}초 남음)`;
+      turnPlayerNameEl.textContent = `🤖 ${bot.name} denkt nach... (${remaining} Sek. übrig)`;
     }, 250);
 
     try {
@@ -1417,7 +1417,7 @@ function checkUrlRoomParam(): void {
   if (roomParam && roomParam.length === 6) {
     inputJoinCode.value = roomParam;
     modalJoinRoom.classList.remove('hidden');
-    showNotification(`초대받은 방 번호 [${roomParam}]가 자동 입력되었습니다. '입장하기'를 누르세요!`, 'info');
+    showNotification(`Eingeladene Raumnummer [${roomParam}] wurde automatisch eingetragen. Drücke 'Beitreten'!`, 'info');
   }
 }
 
@@ -1433,11 +1433,11 @@ function applyTheme(isDark: boolean): void {
   if (isDark) {
     document.body.classList.add('dark-mode');
     btnThemeToggle.textContent = '☀️';
-    btnThemeToggle.title = '라이트 모드로 전환';
+    btnThemeToggle.title = 'Zum Hellmodus wechseln';
   } else {
     document.body.classList.remove('dark-mode');
     btnThemeToggle.textContent = '🌙';
-    btnThemeToggle.title = '다크 모드로 전환';
+    btnThemeToggle.title = 'Zum Dunkelmodus wechseln';
   }
   localStorage.setItem('rummikub_dark_mode', isDark ? 'true' : 'false');
 }
@@ -1447,8 +1447,8 @@ btnThemeToggle.addEventListener('click', () => {
   applyTheme(willBeDark);
   showNotification(
     willBeDark
-      ? '🌙 다크 모드로 전환되었습니다.'
-      : '☀️ 라이트 모드로 전환되었습니다.',
+      ? '🌙 In den Dunkelmodus gewechselt.'
+      : '☀️ In den Hellmodus gewechselt.',
     'info'
   );
 });
@@ -1457,4 +1457,3 @@ btnThemeToggle.addEventListener('click', () => {
 initTheme();
 initOfflineGame();
 checkUrlRoomParam();
-
