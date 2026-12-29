@@ -6,7 +6,7 @@ Deutsch | [English](README.md)
 
 Eine interaktive, responsive HTML5- und TypeScript-Webanwendung für das klassische Brettspiel **Rummikub** mit Einzelspielermodus gegen abgestufte KI-Bots und serverlosem Echtzeit-P2P-Mehrspielermodus.
 
-Es handelt sich um eine Übersetzung des Koreanischen Projekts [Maroshim/Rummikub](https://github.com/Maroshim/Rummikub)
+Es handelt sich um eine deutsche Übersetzung des Koreanischen Projekts [Maroshim/Rummikub](https://github.com/Maroshim/Rummikub)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
