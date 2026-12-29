@@ -6,7 +6,7 @@ English | [Deutsch](README.de.md)
 
 An interactive, responsive HTML5 & TypeScript web application for the classic board game **Rummikub**, featuring solo play with tiered AI bots and real-time serverless P2P multiplayer.
 
-This is a translation of the Korean project [Maroshim/Rummikub](https://github.com/Maroshim/Rummikub)
+This is a German translation of the Korean project [Maroshim/Rummikub](https://github.com/Maroshim/Rummikub)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
